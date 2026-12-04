@@ -2,14 +2,14 @@
 # GH网桥容器启动脚本 v1.6（devcontainer postStartCommand 调用）
 # 服务自启：supervisor 起 tunnel_server + nginx，死了自动重启
 # 端口可见性自愈在 wake.ps1（用户侧 gh.exe，token 不进仓库）
-cd /workspaces/relay-test/bridge || exit 1
-BR=/workspaces/relay-test/bridge
+cd /workspaces/relay-3/bridge || exit 1
+BR=/workspaces/relay-3/bridge
 mkdir -p $BR/logs
 
 if ! pgrep -f bridge_supervisor.sh >/dev/null 2>&1; then
   cat > $BR/bridge_supervisor.sh <<'SUP_EOF'
 #!/bin/bash
-BR=/workspaces/relay-test/bridge
+BR=/workspaces/relay-3/bridge
 start_tunnel() {
   pkill -f tunnel_server.py 2>/dev/null
   for i in 1 2 3 4 5 6 7 8; do
