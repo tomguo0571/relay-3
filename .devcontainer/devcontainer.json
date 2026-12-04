@@ -7,5 +7,5 @@
     }
   },
   "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq nginx >/dev/null 2>&1",
-  "postStartCommand": "bash /workspaces/relay-test/bridge/launch.sh"
+  "postStartCommand": "bash /workspaces/relay-3/bridge/launch.sh"
 }
