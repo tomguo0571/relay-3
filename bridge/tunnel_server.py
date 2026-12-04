@@ -7,7 +7,7 @@ v1.1.0: 新增
   - HTTP 口 7922: GET /quota/ 额度查询（容器内 GITHUB_TOKEN 调 api.github.com/user/usage）
   - watchdog: 60s 无心跳 → GITHUB_TOKEN 调 stop API 停机自毁
 v1.2.0: 固化版（入仓库，devcontainer 自动拉起）
-  - BRIDGE_DIR 改为环境变量可配（默认 /workspaces/relay-test/bridge）
+  - BRIDGE_DIR 改为环境变量可配（默认 /workspaces/relay-3/bridge）
   - 删启动即写 last_beat（原坑#14：服务一起 watchdog 就倒计时自杀）
   - watchdog 首心跳前不武装；首心跳后宽限 600s 无心跳才停机
 协议：mux 帧 [4B 流ID BE][1B flag(0=DATA,2=CLOSE)][2B len BE][payload]
@@ -15,7 +15,7 @@ v1.2.0: 固化版（入仓库，devcontainer 自动拉起）
 import base64, gc, hashlib, json, os, queue, socket, socketserver, struct, threading, time, urllib.error, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-BRIDGE_DIR = os.environ.get('BRIDGE_DIR', '/workspaces/relay-test/bridge')
+BRIDGE_DIR = os.environ.get('BRIDGE_DIR', '/workspaces/relay-3/bridge')
 BEAT_FILE = os.path.join(BRIDGE_DIR, 'last_beat')
 os.makedirs(os.path.join(BRIDGE_DIR, 'logs'), exist_ok=True)
 
