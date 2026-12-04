@@ -1,0 +1,11 @@
+{
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "visibility": "public",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq nginx >/dev/null 2>&1",
+  "postStartCommand": "bash /workspaces/relay-test/bridge/launch.sh"
+}
